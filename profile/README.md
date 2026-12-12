@@ -136,6 +136,41 @@ A2A 1.0 over JSON-RPC 2.0. Send a message with a skill and its arguments; the re
 
 </details>
 
+## Build with the SDK and the starter
+
+**[Starter](https://github.com/criptonlabs/agent-apis-starter)**: a free, open-source agent for XRP Ledger and Solana questions. It shows the plan and its cost before any request, answers from the API and prints a receipt. No key, no wallet, and nothing signed or paid by default.
+
+```bash
+# Press "Use this template" on GitHub, clone your copy, then:
+pnpm install
+pnpm quickstart            # live data, no key
+pnpm agent "xrpl fee now"  # 47 question types, in English or Spanish
+```
+
+**[SDK](https://github.com/criptonlabs/agent-apis-sdk)**: typed TypeScript clients for the same API, one kit per network. Responses are validated, errors are typed, and payments stay off until you set a cap per call.
+
+```bash
+pnpm add @criptonlabs/agent-apis-xrpl
+```
+
+```ts
+import { createXrplAgentKit } from "@criptonlabs/agent-apis-xrpl";
+
+const kit = createXrplAgentKit(); // free tier, no key
+
+const fee = await kit.data.fee();
+console.log(fee.data, fee.data.meta);
+```
+
+| Package | Tools |
+|---|---|
+| [`@criptonlabs/agent-apis-xrpl`](https://www.npmjs.com/package/@criptonlabs/agent-apis-xrpl) | 34 |
+| [`@criptonlabs/agent-apis-solana`](https://www.npmjs.com/package/@criptonlabs/agent-apis-solana) | 17 |
+
+Adapters for Vercel AI SDK, Mastra and ElizaOS, an MCP server over stdio and a CLI. Read the [SDK docs](https://criptonlabs.com/sdk/docs).
+
+The code of the SDK and the starter is Apache-2.0. The Criptonlabs name and logo and Orbi, the starter's mascot, are trademarks and are not covered by that licence.
+
 ## Free to read, pay per call for more
 
 | | Free | Pro |
@@ -154,6 +189,9 @@ Prices are per route and published at the [price index](https://api.criptonlabs.
 |---|---|
 | Website | [criptonlabs.com](https://criptonlabs.com) |
 | API reference | [api.criptonlabs.com/docs](https://api.criptonlabs.com/docs) |
+| SDK docs | [criptonlabs.com/sdk/docs](https://criptonlabs.com/sdk/docs) |
+| SDK | [criptonlabs/agent-apis-sdk](https://github.com/criptonlabs/agent-apis-sdk) |
+| Starter | [criptonlabs/agent-apis-starter](https://github.com/criptonlabs/agent-apis-starter) |
 | OpenAPI 3.1 | [openapi.json](https://api.criptonlabs.com/openapi.json) |
 | For language models | [llms.txt](https://api.criptonlabs.com/llms.txt) |
 | Live status | [api.criptonlabs.com/status](https://api.criptonlabs.com/status) |
