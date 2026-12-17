@@ -178,7 +178,7 @@ The code of the SDK and the starter is Apache-2.0. The Criptonlabs name and logo
 | Access | No API key or account | Pay per call with x402, or prepaid credits |
 | Routes | `/v1/xrpl/*`, `/v1/solana/*`, `/mcp`, `/a2a` | Mirror under `/v1/pro/*` and `/mcp/pro` |
 | Rate limit per IP | 60/min light routes, 15/min heavier, 240/min MCP | 240/min |
-| Daily quota | 50 requests per IP per UTC day | Paid per call or from a prepaid balance |
+| Daily quota | 100 requests per IP per UTC day | Paid per call or from a prepaid balance |
 | Payment | None | USDC or EURC on Solana, RLUSD on the XRP Ledger, VAT included |
 
 Prices are per route and published at the [price index](https://api.criptonlabs.com/v1/pro/requirements). Limits are defaults. See the [rate limits](https://api.criptonlabs.com/docs/guides/rate-limits.md), [payments](https://api.criptonlabs.com/docs/guides/payments.md) and [prepaid credits](https://api.criptonlabs.com/docs/guides/prepaid.md) guides.
